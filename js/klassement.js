@@ -1,7 +1,7 @@
 /* Automatisch gegenereerd door scripts/update-klassement.mjs — niet met de hand aanpassen. */
 window.PAYIT_KLASSEMENT = {
   "bron": "https://www.mvbi.be/klassement",
-  "bijgewerkt": "2026-12-01",
+  "bijgewerkt": "2026-12-02",
   "reeksen": [
     {
       "naam": "Competitie",
@@ -15,8 +15,8 @@ window.PAYIT_KLASSEMENT = {
         ["Plectrum - Maison Noire", 9, 6, 1, 2, 47, 38, 19],
         ["PayitFC", 10, 6, 0, 4, 85, 42, 18],
         ["Orthopedie Van Parys", 9, 6, 0, 3, 74, 35, 18],
+        ["BTW Boys", 10, 6, 0, 4, 50, 46, 18],
         ["MVC JPV Renovaties", 8, 5, 1, 2, 29, 48, 16],
-        ["BTW Boys", 10, 6, 0, 4, 50, 46, 15],
         ["FC Plectrum", 10, 4, 1, 5, 50, 49, 13],
         ["Q-Team", 8, 4, 0, 4, 45, 48, 12],
         ["MVC De Lagaar - Gworks", 8, 4, 0, 4, 34, 43, 12],
