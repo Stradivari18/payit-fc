@@ -1,7 +1,7 @@
 /* Automatisch gegenereerd door scripts/update-klassement.mjs — niet met de hand aanpassen. */
 window.PAYIT_KLASSEMENT = {
   "bron": "https://www.mvbi.be/klassement",
-  "bijgewerkt": "2026-12-10",
+  "bijgewerkt": "2026-12-11",
   "reeksen": [
     {
       "naam": "Competitie",
@@ -22,11 +22,11 @@ window.PAYIT_KLASSEMENT = {
         ["Q-Team", 10, 4, 1, 5, 52, 57, 13],
         ["Driemo", 10, 3, 2, 5, 53, 53, 11],
         ["T'Schroefke", 11, 3, 1, 7, 42, 75, 10],
-        ["FC Elk 'T Zinne", 9, 2, 0, 7, 32, 46, 6],
+        ["FC Elk 'T Zinne", 10, 3, 0, 7, 41, 47, 9],
         ["L'Abattoir", 9, 1, 1, 7, 29, 66, 4],
         ["Sanifro ofzo", 10, 1, 1, 8, 25, 60, 4],
         ["FC De Ondank", 10, 1, 1, 8, 24, 99, 4],
-        ["Korazon", 11, 1, 0, 10, 30, 67, 3],
+        ["Korazon", 12, 1, 0, 11, 31, 76, 3],
         ["Playa", 12, 0, 2, 10, 34, 106, 2],
         ["De Kasjotters", 11, 0, 0, 11, 16, 144, 0]
       ]
