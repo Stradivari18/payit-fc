@@ -22,7 +22,7 @@ import vm from "node:vm";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const AFFICHE = ROOT + "scripts/affiche/";
-const REPO = "jeanlouisvandewalle/payit-fc";
+const REPO = "Stradivari18/payit-fc";
 const UUR_VERSTUREN = 19;            // de dag voor de match, vanaf dit uur
 // Muziek voor de story (komt in de mail). Bv. "Naam nummer – Artiest, vanaf 1:12". Leeg = niets vermelden.
 const MUZIEK = "";
