@@ -87,6 +87,24 @@ Zoekmachines, WhatsApp-previews en AI-assistenten lezen meestal geen JavaScript.
 ### Clubwapen
 Het wapen staat in drie formaten in `images/` (`crest-160.webp`, `crest-480.webp`, `crest-960.webp`), plus `apple-touch-icon.png` en de deel-afbeelding `og-payit-fc.jpg` (1200×630). Verandert het wapen, maak dan deze vijf opnieuw vanuit `payit-crest-clean.png`.
 
+## Matchaffiche op Instagram (automatisch)
+
+Op de dag van een match maakt de GitHub Action **Matchaffiche** (`.github/workflows/matchaffiche.yml`,
+script `scripts/matchaffiche.mjs`) de affiche met de selectie uit het dashboard en zet ze als story op Instagram:
+
+- **09:00**: affiche per mail ter controle.
+- **12:00**: affiche opnieuw gemaakt (een late wijziging in de selectie komt er nog in) en als story gepost; daarna een bevestigingsmail.
+- **Niet posten?** Actions → Matchaffiche → Run workflow → kies `niet posten` (vóór 12:00).
+- `voorbeeld mailen` maakt de affiche meteen en mailt ze, zonder te posten. `koppeling controleren` test de Instagram-sleutel.
+
+De speeldag is de plaats van de match in de kalender op datum (een verplaatste match schuift mee op).
+Sjabloon, logo's van de tegenstanders en de maker staan in `scripts/affiche/`; de gemaakte affiches in `affiches/`.
+Nieuwe tegenstander zonder logo? Leg `scripts/affiche/logos/<naam-in-kleine-letters>.png` klaar (transparante PNG).
+
+Eenmalig nodig: `supabase/selectie.sql` opnieuw uitvoeren in Supabase (SQL Editor), en het secret `IG_TOKEN`
+(sleutel van een Meta-app met "Instagram API met Instagram-login"). Daarna bewaart de database de sleutel en vernieuwt ze
+die elke week zelf, zodat ze niet vervalt.
+
 ## Bezoekersstatistieken
 
 De site meet bezoekers met **GoatCounter** (geen cookies, geen persoonsgegevens, dus geen cookiebanner nodig).
