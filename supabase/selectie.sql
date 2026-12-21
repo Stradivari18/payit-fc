@@ -429,23 +429,6 @@ begin
   );
 end $$;
 
--- sleutel van de Instagram-koppeling (scripts/matchaffiche.mjs): bewaard in de database zodat de
--- GitHub Action ze zelf kan vernieuwen (ze vervalt na 60 dagen). Lezen en schrijven alleen met het SYNC_SECRET.
-create or replace function public.sel_ig_token(p_secret text, p_token text default null) returns jsonb
-language plpgsql security definer set search_path = selectie, public as $$
-begin
-  if p_secret is null or not exists (select 1 from config where key = 'sync_hash'
-                                       and value = encode(sha256(convert_to(p_secret, 'UTF8')), 'hex')) then
-    raise exception 'FORBIDDEN';
-  end if;
-  if p_token is not null then
-    insert into config (key, value) values ('ig_token', p_token) on conflict (key) do update set value = excluded.value;
-    insert into config (key, value) values ('ig_token_at', now()::text) on conflict (key) do update set value = excluded.value;
-  end if;
-  return jsonb_build_object('token', (select value from config where key = 'ig_token'),
-                            'at', (select value from config where key = 'ig_token_at'));
-end $$;
-
 -- alleen de sel_-functies zijn van buitenaf aanroepbaar
 revoke all on schema selectie from public;
 revoke execute on all functions in schema selectie from public;
@@ -456,7 +439,7 @@ begin
     grant execute on function public.sel_roster(), public.sel_login(int, text), public.sel_logout(text), public.sel_state(text),
       public.sel_set_availability(text, int, text, int), public.sel_admin_lineup(text, int, int[]),
       public.sel_admin_reset_pin(text, int), public.sel_admin_sync(text, jsonb),
-      public.sel_cron(text, jsonb, text), public.sel_ig_token(text, text), public.sel_admin_counts(text, int, boolean) to anon, authenticated;
+      public.sel_cron(text, jsonb, text), public.sel_admin_counts(text, int, boolean) to anon, authenticated;
   end if;
 end $$;
 

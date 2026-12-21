@@ -1,23 +1,23 @@
-# Zet op de dag van een match de affiche met de selectie als story op Instagram (scripts/matchaffiche.mjs).
-# 09:00 mail ter controle, 12:00 posten. Niet posten: Run workflow → stap "niet posten".
+# Mailt de avond voor elke match (vanaf 19:00) de affiche met de selectie, en een aangepaste versie
+# als er daarna nog iets verandert (scripts/matchaffiche.mjs). Meteen versturen: Run workflow → "nu versturen".
 name: Matchaffiche
 
 on:
   schedule:
-    - cron: "5 7-12 * * *"   # elk uur van 07:05 tot 12:05 UTC; het script kijkt zelf naar het Belgische uur
+    - cron: "20 5-22 * * *"   # elk uur van 05:20 tot 22:20 UTC; het script kijkt zelf of er iets te versturen is
   workflow_dispatch:
     inputs:
       stap:
         description: "Wat moet er gebeuren?"
         type: choice
         default: automatisch
-        options: [automatisch, niet posten, voorbeeld mailen, koppeling controleren]
+        options: [automatisch, nu versturen]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: site-bijwerken
+  group: matchaffiche
   cancel-in-progress: false
 
 jobs:
@@ -27,20 +27,17 @@ jobs:
       SYNC_SECRET: ${{ secrets.SYNC_SECRET }}
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       MAIL_TO: ${{ secrets.MAIL_TO }}
-      IG_TOKEN: ${{ secrets.IG_TOKEN }}
-      STAP: ${{ github.event.inputs.stap || 'automatisch' }}
+      AFFICHE_TO: ${{ secrets.AFFICHE_TO }}
+      MAIL_FROM: ${{ secrets.MAIL_FROM }}
+      ARGS: ${{ github.event.inputs.stap == 'nu versturen' && '--stap=nu' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Niet posten / koppeling controleren
-        if: env.STAP == 'niet posten' || env.STAP == 'koppeling controleren'
-        run: node scripts/matchaffiche.mjs --stap=${{ env.STAP == 'niet posten' && 'stop' || 'koppeling' }}
-      - name: Is er vandaag iets te doen?
+      - name: Is er iets te versturen?
         id: plan
-        if: env.STAP == 'automatisch' || env.STAP == 'voorbeeld mailen'
-        run: node scripts/matchaffiche.mjs --plan ${{ env.STAP == 'voorbeeld mailen' && '--stap=voorbeeld' || '' }}
+        run: node scripts/matchaffiche.mjs --plan $ARGS
       - uses: actions/setup-python@v5
         if: steps.plan.outputs.nodig == 'true'
         with:
@@ -50,6 +47,6 @@ jobs:
         run: |
           pip install --quiet playwright opencv-python-headless pillow numpy
           python -m playwright install --with-deps chromium
-      - name: Affiche maken, mailen of posten
+      - name: Affiche maken en mailen
         if: steps.plan.outputs.nodig == 'true'
-        run: node scripts/matchaffiche.mjs ${{ env.STAP == 'voorbeeld mailen' && '--stap=voorbeeld' || '' }}
+        run: node scripts/matchaffiche.mjs $ARGS
