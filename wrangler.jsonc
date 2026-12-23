@@ -1,0 +1,11 @@
+{
+  // Hosting op Cloudflare (Workers, static assets). Cloudflare bouwt en publiceert bij elke push naar main.
+  "name": "payitfc",
+  "compatibility_date": "2026-10-01",
+  "build": { "command": "node scripts/publiceer.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}
